@@ -134,6 +134,8 @@ module Wiki
 
       def mOP_LINK_WEB(data) "\\href{#{data}}{"; end
       def mCP_LINK_WEB(data) "}"; end
+      # no hover in a pdf, so the explanation follows in brackets, escaped like any text
+      def mCP_ABBR(data) " (#{string(nil,1,[nil],data)})"; end
       
       def mOP_FILE(data) ""; end
       def mCP_FILE(data) ""; end

@@ -218,10 +218,10 @@ module Wiki
         end
       end #}}}
       def P_LINK_MAIL(data,&blk) external("mailto:#{data}",&blk); end
-      def P_LINK_WEB(data,&blk)  external(data,&blk); end
-      def external(link) #{{{
+      def P_LINK_WEB(data,&blk)  external(data,:target => '_blank', :rel => 'noopener',&blk); end
+      def external(link,attrs={}) #{{{
         text_ '&#171;'
-        a_(:href => link) { yield }
+        a_({:href => link}.merge(attrs)) { yield }
         text_ '&#187;'
       end #}}}
       def P_FILE(data) #{{{
@@ -317,6 +317,7 @@ module Wiki
       def P_STREAM(data) #{{{
         video_ :id => "stream_#{@stream += 1}", :height => 406, :width => 720, :controls => 'controls', :src => data
       end #}}}
+      def P_ABBR(data) abbr_(:title => data) { yield }; end
 
       def P_IMAGE(data,node) #{{{
         name, caption = data[1]
