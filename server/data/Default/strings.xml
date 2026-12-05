@@ -1,0 +1,148 @@
+<strings>
+  <strings xml:lang="en">
+    <newpage>This page does not exist yet.</newpage>
+    <conflict>This page has been edited by two persons at the same time. Please resolve the conflict.</conflict>
+    <accessdenied>You are not allowed to see this page.</accessdenied>
+    <forbidden>You are not allowed to edit this page.</forbidden>
+    <deleteforbidden>You are not allowed to delete pages.</deleteforbidden>
+    <status>Last change: %s, %d words</status>
+    <statusdate>%Y-%m-%d %H:%M</statusdate>
+    <submit>Save</submit>
+    <back>Back</back>
+    <edit>Edit</edit>
+    <delete>Delete</delete>
+    <deletewarn>Really delete this page?</deletewarn>
+    <pages>Pages</pages>
+    <pagesintro>All pages of this wiki.</pagesintro>
+    <pagesempty>There are no pages.</pagesempty>
+    <pagesmodified>%Y-%m-%d %H:%M</pagesmodified>
+    <header_name>Name</header_name>
+    <header_author>Author</header_author>
+    <header_changed>Changed</header_changed>
+    <header_orphan>Orphan</header_orphan>
+    <orphan>Orphan</orphan>
+    <plock_short>Login</plock_short>
+    <alock_short>Editors only</alock_short>
+    <versions>Versions</versions>
+    <versionsintro>All versions of this page.</versionsintro>
+    <revision>Revision</revision>
+    <current>Current version</current>
+    <ascurrent>Use as current version</ascurrent>
+    <diff>Compare</diff>
+    <diffdesc>Select two versions in order to compare them.</diffdesc>
+    <difffrom>From</difffrom>
+    <diffto>To</diffto>
+    <diffsame>There are no differences.</diffsame>
+    <backlinks>Pages that link to %s</backlinks>
+    <backlinksempty>There are no links to this page.</backlinksempty>
+    <help>Help</help>
+    <configuration>Configuration</configuration>
+    <plock>Login necessary</plock>
+    <alock>Only visible for editors</alock>
+    <exportnotpossible>Don't export</exportnotpossible>
+    <discussion>Discussion</discussion>
+    <name>Name</name>
+    <name_exp>(links in other pages are changed too)</name_exp>
+    <images>Images</images>
+    <imagesdescription>description</imagesdescription>
+    <imagespx> pixel</imagespx>
+    <files>Files</files>
+    <filesdescription>description</filesdescription>
+    <fileslocked>Login necessary</fileslocked>
+    <filesunlocked>For everybody</filesunlocked>
+    <comment>Comment</comment>
+    <discussiondate>%Y-%m-%d %H:%M</discussiondate>
+    <exporthtml>Export as HTML</exporthtml>
+    <exportlatex>Export as LaTeX</exportlatex>
+    <exportwiki>Export all pages</exportwiki>
+    <figure>Figure</figure>
+    <formula>Formula</formula>
+    <graph>Graph</graph>
+    <table>Table</table>
+    <applet>Applet</applet>
+    <page>page</page>
+    <group>Group %s</group>
+    <team>Team %s</team>
+    <groupteam>Group %s, Team %s</groupteam>
+    <entrypoint_root>Entry point: %s</entrypoint_root>
+    <entrypoint_compartment>Compartment: %s</entrypoint_compartment>
+    <entrypoint_page>Page: %s</entrypoint_page>
+    <helptext>* Headings start with == (or === and ====)
+* Lists start with * or #, code starts with a space
+* Emphasis is three times ' for strong, and two times ' for italic
+* Links are the name of a page between two square brackets</helptext>
+  </strings>
+  <strings xml:lang="de">
+    <newpage>Diese Seite existiert noch nicht.</newpage>
+    <conflict>Diese Seite wurde von zwei Personen gleichzeitig bearbeitet. Bitte lösen Sie den Konflikt auf.</conflict>
+    <accessdenied>Sie dürfen diese Seite nicht sehen.</accessdenied>
+    <forbidden>Sie dürfen diese Seite nicht bearbeiten.</forbidden>
+    <deleteforbidden>Sie dürfen keine Seiten löschen.</deleteforbidden>
+    <status>Letzte Änderung: %s, %d Wörter</status>
+    <statusdate>%d.%m.%Y %H:%M</statusdate>
+    <submit>Speichern</submit>
+    <back>Zurück</back>
+    <edit>Bearbeiten</edit>
+    <delete>Löschen</delete>
+    <deletewarn>Diese Seite wirklich löschen?</deletewarn>
+    <pages>Seiten</pages>
+    <pagesintro>Alle Seiten dieses Wikis.</pagesintro>
+    <pagesempty>Es gibt keine Seiten.</pagesempty>
+    <pagesmodified>%d.%m.%Y %H:%M</pagesmodified>
+    <header_name>Name</header_name>
+    <header_author>Autor</header_author>
+    <header_changed>Geändert</header_changed>
+    <header_orphan>Waise</header_orphan>
+    <orphan>Waise</orphan>
+    <plock_short>Login</plock_short>
+    <alock_short>Nur Bearbeiter</alock_short>
+    <versions>Versionen</versions>
+    <versionsintro>Alle Versionen dieser Seite.</versionsintro>
+    <revision>Revision</revision>
+    <current>Aktuelle Version</current>
+    <ascurrent>Als aktuelle Version verwenden</ascurrent>
+    <diff>Vergleichen</diff>
+    <diffdesc>Wählen Sie zwei Versionen um sie zu vergleichen.</diffdesc>
+    <difffrom>Von</difffrom>
+    <diffto>Bis</diffto>
+    <diffsame>Es gibt keine Unterschiede.</diffsame>
+    <backlinks>Seiten mit Links auf %s</backlinks>
+    <backlinksempty>Es gibt keine Links auf diese Seite.</backlinksempty>
+    <help>Hilfe</help>
+    <configuration>Konfiguration</configuration>
+    <plock>Login notwendig</plock>
+    <alock>Nur für Bearbeiter sichtbar</alock>
+    <exportnotpossible>Nicht exportieren</exportnotpossible>
+    <discussion>Diskussion</discussion>
+    <name>Name</name>
+    <name_exp>(Links in anderen Seiten werden ebenfalls geändert)</name_exp>
+    <images>Bilder</images>
+    <imagesdescription>Beschreibung</imagesdescription>
+    <imagespx> Pixel</imagespx>
+    <files>Dateien</files>
+    <filesdescription>Beschreibung</filesdescription>
+    <fileslocked>Login notwendig</fileslocked>
+    <filesunlocked>Für alle</filesunlocked>
+    <comment>Kommentar</comment>
+    <discussiondate>%d.%m.%Y %H:%M</discussiondate>
+    <exporthtml>Als HTML exportieren</exporthtml>
+    <exportlatex>Als LaTeX exportieren</exportlatex>
+    <exportwiki>Alle Seiten exportieren</exportwiki>
+    <figure>Abbildung</figure>
+    <formula>Formel</formula>
+    <graph>Graph</graph>
+    <table>Tabelle</table>
+    <applet>Applet</applet>
+    <page>Seite</page>
+    <group>Gruppe %s</group>
+    <team>Team %s</team>
+    <groupteam>Gruppe %s, Team %s</groupteam>
+    <entrypoint_root>Einstieg: %s</entrypoint_root>
+    <entrypoint_compartment>Compartment: %s</entrypoint_compartment>
+    <entrypoint_page>Seite: %s</entrypoint_page>
+    <helptext>* Überschriften beginnen mit == (oder === und ====)
+* Listen beginnen mit * oder #, Code mit einem Leerzeichen
+* Hervorhebungen: drei mal ' für fett, zwei mal ' für kursiv
+* Links sind der Name einer Seite zwischen zwei eckigen Klammern</helptext>
+  </strings>
+</strings>

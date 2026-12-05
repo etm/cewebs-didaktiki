@@ -1,0 +1,14 @@
+<!-- what cewebs-aman service tells the AMan -->
+<service>
+  <identifier>wiki</identifier>
+  <delivery>http://127.0.0.1:9023/delivery</delivery>
+  <administration>http://127.0.0.1:9023/administration</administration>
+  <description xml:lang="en">
+    <name>Wiki</name>
+    <details>Pages that can be edited by everybody, with discussions and attached files.</details>
+  </description>
+  <description xml:lang="de">
+    <name>Wiki</name>
+    <details>Seiten die von allen bearbeitet werden können, mit Diskussionen und Dateien.</details>
+  </description>
+</service>

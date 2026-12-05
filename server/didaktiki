@@ -1,0 +1,15 @@
+#!/usr/bin/ruby -W0
+# Please see the LICENSE.GPL file for copyright and distribution information
+require 'cewebs-didaktiki/implementation'
+
+options = {
+  :bind => '127.0.0.1',
+  :host => 'localhost',
+  :port => 9023
+}
+
+Riddl::Server.new(Didaktiki::SERVER, options) do
+  accessible_description true
+
+  use Didaktiki::implementation(@riddl_opts)
+end.loop!

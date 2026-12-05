@@ -1,0 +1,134 @@
+<element cewebs:uiversion="1.2" name="custom" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" xmlns:cewebs="http://www.cewebs.org">
+  <cewebs:ui>
+    <cewebs:heading>Settings</cewebs:heading>
+  </cewebs:ui>
+  <element name="backlinks">
+    <cewebs:ui><cewebs:heading>Links to the current page</cewebs:heading></cewebs:ui>
+    <attribute name="count">
+      <cewebs:ui><cewebs:label>Maximum number:</cewebs:label></cewebs:ui>
+      <data type="integer"/>
+    </attribute>
+    <attribute name="size">
+      <cewebs:ui><cewebs:label>Maximum length:</cewebs:label></cewebs:ui>
+      <data type="integer"/>
+    </attribute>
+  </element>
+  <element name="object">
+    <cewebs:ui><cewebs:heading>Size of images</cewebs:heading></cewebs:ui>
+    <attribute name="maxwidth">
+      <cewebs:ui><cewebs:label>Maximum width:</cewebs:label></cewebs:ui>
+      <data type="integer"/>
+    </attribute>
+    <attribute name="maxheight">
+      <cewebs:ui><cewebs:label>Maximum height:</cewebs:label></cewebs:ui>
+      <data type="integer"/>
+    </attribute>
+  </element>
+  <element name="revisions">
+    <cewebs:ui><cewebs:label>Number of revisions in the history:</cewebs:label></cewebs:ui>
+    <data type="integer"/>
+  </element>
+  <element name="edit">
+    <cewebs:ui>
+      <cewebs:heading>Who may edit pages</cewebs:heading>
+      <cewebs:text>Administrators always may edit. With '''allow''' everybody in the list may edit, with '''deny''' everybody who is not in the list.</cewebs:text>
+    </cewebs:ui>
+    <attribute name="restriction">
+      <cewebs:ui><cewebs:label>Restriction:</cewebs:label></cewebs:ui>
+      <choice>
+        <value>allow</value>
+        <value>deny</value>
+      </choice>
+    </attribute>
+    <zeroOrMore>
+      <cewebs:ui>
+        <cewebs:list>
+          <cewebs:column label="ID">@id</cewebs:column>
+        </cewebs:list>
+      </cewebs:ui>
+      <element name="person">
+        <cewebs:ui><cewebs:heading>Person</cewebs:heading></cewebs:ui>
+        <attribute name="id">
+          <cewebs:ui><cewebs:label>ID:</cewebs:label><cewebs:unique/></cewebs:ui>
+          <data type="string">
+            <cewebs:choice refpath="persons::/persons/person/@id"/>
+          </data>
+        </attribute>
+      </element>
+    </zeroOrMore>
+  </element>
+  <element name="exceptions">
+    <cewebs:ui>
+      <cewebs:heading>Entry points</cewebs:heading>
+      <cewebs:text>Pages that are never shown as orphans.</cewebs:text>
+    </cewebs:ui>
+    <zeroOrMore>
+      <cewebs:ui>
+        <cewebs:list>
+          <cewebs:column label="Page">.</cewebs:column>
+        </cewebs:list>
+      </cewebs:ui>
+      <element name="exception">
+        <cewebs:ui><cewebs:heading>Page</cewebs:heading><cewebs:label>Name:</cewebs:label><cewebs:unique/></cewebs:ui>
+        <data type="string">
+          <param name="pattern">.*</param>
+        </data>
+      </element>
+    </zeroOrMore>
+  </element>
+  <element name="compartments">
+    <cewebs:ui>
+      <cewebs:heading>Compartments</cewebs:heading>
+      <cewebs:text>Separate wikis for persons, groups, and teams. '''public''' compartments can be read by everybody.</cewebs:text>
+    </cewebs:ui>
+    <attribute name="person">
+      <cewebs:ui><cewebs:label>Persons:</cewebs:label></cewebs:ui>
+      <choice><value>yes</value><value>no</value><value>public</value></choice>
+    </attribute>
+    <attribute name="group">
+      <cewebs:ui><cewebs:label>Groups:</cewebs:label></cewebs:ui>
+      <choice><value>yes</value><value>no</value><value>public</value></choice>
+    </attribute>
+    <attribute name="team">
+      <cewebs:ui><cewebs:label>Teams:</cewebs:label></cewebs:ui>
+      <choice><value>yes</value><value>no</value><value>public</value></choice>
+    </attribute>
+    <zeroOrMore>
+      <cewebs:ui>
+        <cewebs:list>
+          <cewebs:column label="Name">@name</cewebs:column>
+          <cewebs:column label="Type">@type</cewebs:column>
+        </cewebs:list>
+      </cewebs:ui>
+      <element name="compartment">
+        <cewebs:ui><cewebs:heading>Compartment</cewebs:heading></cewebs:ui>
+        <attribute name="name">
+          <cewebs:ui><cewebs:label>Name:</cewebs:label><cewebs:unique/></cewebs:ui>
+          <data type="string">
+            <param name="pattern">.*</param>
+          </data>
+        </attribute>
+        <attribute name="type">
+          <cewebs:ui><cewebs:label>Type:</cewebs:label></cewebs:ui>
+          <choice><value>private</value><value>public</value></choice>
+        </attribute>
+        <zeroOrMore>
+          <cewebs:ui>
+            <cewebs:list>
+              <cewebs:column label="ID">@id</cewebs:column>
+            </cewebs:list>
+          </cewebs:ui>
+          <element name="person">
+            <cewebs:ui><cewebs:heading>Person</cewebs:heading></cewebs:ui>
+            <attribute name="id">
+              <cewebs:ui><cewebs:label>ID:</cewebs:label><cewebs:unique/></cewebs:ui>
+              <data type="string">
+                <cewebs:choice refpath="persons::/persons/person/@id"/>
+              </data>
+            </attribute>
+          </element>
+        </zeroOrMore>
+      </element>
+    </zeroOrMore>
+  </element>
+</element>

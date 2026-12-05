@@ -1,0 +1,88 @@
+<element cewebs:uiversion="1.2" xmlns="http://relaxng.org/ns/structure/1.0" xmlns:cewebs="http://www.cewebs.org" name="strings" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <cewebs:ui>
+    <cewebs:heading>Strings</cewebs:heading>
+    <cewebs:text>All texts that are used by this service, for every language (en, de, ...).</cewebs:text>
+  </cewebs:ui>
+  <oneOrMore>
+    <cewebs:ui>
+      <cewebs:list>
+        <cewebs:column label="Language">@xml:lang</cewebs:column>
+      </cewebs:list>
+    </cewebs:ui>
+    <element name="strings">
+      <cewebs:ui><cewebs:heading>Strings</cewebs:heading></cewebs:ui>
+      <attribute name="xml:lang">
+        <cewebs:ui><cewebs:label>Language:</cewebs:label><cewebs:unique/></cewebs:ui>
+        <data type="string"><param name="pattern">[a-z]{2}(-[a-z]{2})?</param></data>
+      </attribute>
+      <element name="newpage"><cewebs:ui><cewebs:label>Text of new pages</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="conflict"><cewebs:ui><cewebs:label>Conflict</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="accessdenied"><cewebs:ui><cewebs:label>Access denied</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="forbidden"><cewebs:ui><cewebs:label>Editing forbidden</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="deleteforbidden"><cewebs:ui><cewebs:label>Deleting forbidden</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="status"><cewebs:ui><cewebs:label>Status (date, words)</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="statusdate"><cewebs:ui><cewebs:label>Status: date format</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="submit"><cewebs:ui><cewebs:label>Save</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="back"><cewebs:ui><cewebs:label>Back</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="edit"><cewebs:ui><cewebs:label>Edit</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="delete"><cewebs:ui><cewebs:label>Delete</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="deletewarn"><cewebs:ui><cewebs:label>Delete: question</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="pages"><cewebs:ui><cewebs:label>Pages</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="pagesintro"><cewebs:ui><cewebs:label>Pages: introduction</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="pagesempty"><cewebs:ui><cewebs:label>Pages: no pages</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="pagesmodified"><cewebs:ui><cewebs:label>Pages: date format</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="header_name"><cewebs:ui><cewebs:label>Pages: name</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="header_author"><cewebs:ui><cewebs:label>Pages: author</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="header_changed"><cewebs:ui><cewebs:label>Pages: changed</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="header_orphan"><cewebs:ui><cewebs:label>Pages: orphan (heading)</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="orphan"><cewebs:ui><cewebs:label>Pages: orphan</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="plock_short"><cewebs:ui><cewebs:label>Pages: login necessary</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="alock_short"><cewebs:ui><cewebs:label>Pages: only for editors</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="versions"><cewebs:ui><cewebs:label>Versions</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="versionsintro"><cewebs:ui><cewebs:label>Versions: introduction</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="revision"><cewebs:ui><cewebs:label>Revision</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="current"><cewebs:ui><cewebs:label>Current version</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="ascurrent"><cewebs:ui><cewebs:label>Use as current version</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="diff"><cewebs:ui><cewebs:label>Compare</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="diffdesc"><cewebs:ui><cewebs:label>Compare: introduction</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="difffrom"><cewebs:ui><cewebs:label>Compare: from</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="diffto"><cewebs:ui><cewebs:label>Compare: to</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="diffsame"><cewebs:ui><cewebs:label>Compare: no differences</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="backlinks"><cewebs:ui><cewebs:label>Links to a page</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="backlinksempty"><cewebs:ui><cewebs:label>Links to a page: none</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="help"><cewebs:ui><cewebs:label>Help</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="configuration"><cewebs:ui><cewebs:label>Configuration</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="plock"><cewebs:ui><cewebs:label>Configuration: login necessary</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="alock"><cewebs:ui><cewebs:label>Configuration: only for editors</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="exportnotpossible"><cewebs:ui><cewebs:label>Configuration: don't export</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="discussion"><cewebs:ui><cewebs:label>Configuration: discussion</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="name"><cewebs:ui><cewebs:label>Configuration: name</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="name_exp"><cewebs:ui><cewebs:label>Configuration: name (explanation)</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="images"><cewebs:ui><cewebs:label>Images</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="imagesdescription"><cewebs:ui><cewebs:label>Images: description</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="imagespx"><cewebs:ui><cewebs:label>Images: pixel</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="files"><cewebs:ui><cewebs:label>Files</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="filesdescription"><cewebs:ui><cewebs:label>Files: description</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="fileslocked"><cewebs:ui><cewebs:label>Files: login necessary</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="filesunlocked"><cewebs:ui><cewebs:label>Files: for everybody</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="comment"><cewebs:ui><cewebs:label>Comment</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="discussiondate"><cewebs:ui><cewebs:label>Comment: date format</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="exporthtml"><cewebs:ui><cewebs:label>Export: HTML</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="exportlatex"><cewebs:ui><cewebs:label>Export: LaTeX</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="exportwiki"><cewebs:ui><cewebs:label>Export: all pages</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="figure"><cewebs:ui><cewebs:label>Figure</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="formula"><cewebs:ui><cewebs:label>Formula</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="graph"><cewebs:ui><cewebs:label>Graph</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="table"><cewebs:ui><cewebs:label>Table</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="applet"><cewebs:ui><cewebs:label>Applet</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="page"><cewebs:ui><cewebs:label>Page (LaTeX)</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="group"><cewebs:ui><cewebs:label>Group</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="team"><cewebs:ui><cewebs:label>Team</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="groupteam"><cewebs:ui><cewebs:label>Group and team</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="entrypoint_root"><cewebs:ui><cewebs:label>Menu: entry point</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="entrypoint_compartment"><cewebs:ui><cewebs:label>Menu: compartment</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="entrypoint_page"><cewebs:ui><cewebs:label>Menu: page</cewebs:label></cewebs:ui><data type="string"/></element>
+      <element name="helptext"><cewebs:ui><cewebs:label>Help text</cewebs:label></cewebs:ui><data type="string"/></element>
+    </element>
+  </oneOrMore>
+</element>

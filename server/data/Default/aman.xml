@@ -1,0 +1,35 @@
+<parts>
+  <part id="custom" share="" schema="custom.rng">
+    <description xml:lang="en">
+      <short>Settings</short>
+      <long>Access, compartments, and display of pages.</long>
+    </description>
+    <description xml:lang="de">
+      <short>Einstellungen</short>
+      <long>Zugriff, Compartments und Darstellung der Seiten.</long>
+    </description>
+    <xml>custom.xml</xml>
+  </part>
+  <part id="strings" share="" schema="strings.rng">
+    <description xml:lang="en">
+      <short>Strings</short>
+      <long>Translations of all texts.</long>
+    </description>
+    <description xml:lang="de">
+      <short>Strings</short>
+      <long>Übersetzungen der Texte und Bedienelemente</long>
+    </description>
+    <xml>strings.xml</xml>
+  </part>
+  <part id="persons" share="CEWebS:persons" schema="persons.rng">
+    <description xml:lang="en">
+      <short>Users</short>
+      <long>The users are shared between services.</long>
+    </description>
+    <description xml:lang="de">
+      <short>Benutzer</short>
+      <long>Die Benutzer werden von mehreren Services gemeinsam verwendet.</long>
+    </description>
+    <xml>persons.xml</xml>
+  </part>
+</parts>

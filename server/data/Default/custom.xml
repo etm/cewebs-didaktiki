@@ -1,0 +1,10 @@
+<custom>
+  <backlinks count="10" size="30"/>
+  <object maxwidth="700" maxheight="1000"/>
+  <revisions>20</revisions>
+  <edit restriction="allow"/>
+  <exceptions>
+    <exception>Main</exception>
+  </exceptions>
+  <compartments person="yes" group="yes" team="yes"/>
+</custom>
