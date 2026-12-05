@@ -20,7 +20,7 @@ Gem::Specification.new do |s|
   s.email            = 'juergen.mangler@gmail.com'
   s.homepage         = 'http://www.cewebs.org'
 
-  s.add_runtime_dependency 'cewebs-servicesbase', '~> 3.0'
+  s.add_runtime_dependency 'cewebs-servicesbase', '~> 3.0', '>= 3.0.2'
   s.add_runtime_dependency 'diff-lcs', '~> 1.6'
   s.add_runtime_dependency 'mimemagic', '~> 0.4'
 end

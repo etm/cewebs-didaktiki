@@ -67,10 +67,11 @@
     <entrypoint_root>Entry point: %s</entrypoint_root>
     <entrypoint_compartment>Compartment: %s</entrypoint_compartment>
     <entrypoint_page>Page: %s</entrypoint_page>
-    <helptext>* Headings start with == (or === and ====)
-* Lists start with * or #, code starts with a space
-* Emphasis is three times ' for strong, and two times ' for italic
-* Links are the name of a page between two square brackets</helptext>
+    <helptext>* Headings: %%== Heading%%, %%=== Subheading%%, %%==== Subsubheading%%
+* Lists: %%* item%% or %%# item%%, code: a line that starts with a space
+* Emphasis: %%/*'''strong'''*/%%, %%/*''italic''*/%%
+* Links: %%/*[[Page]]*/%%, %%/*[[Page|text]]*/%%, %%/*[https://example.org|text]*/%%
+* [CEWebS://self/document/show&amp;CEWebS_what=Help|Show all formatting options]</helptext>
   </strings>
   <strings xml:lang="de">
     <newpage>Diese Seite existiert noch nicht.</newpage>
@@ -140,9 +141,10 @@
     <entrypoint_root>Einstieg: %s</entrypoint_root>
     <entrypoint_compartment>Compartment: %s</entrypoint_compartment>
     <entrypoint_page>Seite: %s</entrypoint_page>
-    <helptext>* Überschriften beginnen mit == (oder === und ====)
-* Listen beginnen mit * oder #, Code mit einem Leerzeichen
-* Hervorhebungen: drei mal ' für fett, zwei mal ' für kursiv
-* Links sind der Name einer Seite zwischen zwei eckigen Klammern</helptext>
+    <helptext>* Überschriften: %%== Überschrift%%, %%=== Unterüberschrift%%, %%==== Unterunterüberschrift%%
+* Listen: %%* Punkt%% oder %%# Punkt%%, Code: eine Zeile, die mit einem Leerzeichen beginnt
+* Hervorhebungen: %%/*'''fett'''*/%%, %%/*''kursiv''*/%%
+* Links: %%/*[[Seite]]*/%%, %%/*[[Seite|Text]]*/%%, %%/*[https://example.org|Text]*/%%
+* [CEWebS://self/document/show&amp;CEWebS_what=Help|Alle Formatierungsmöglichkeiten anzeigen]</helptext>
   </strings>
 </strings>

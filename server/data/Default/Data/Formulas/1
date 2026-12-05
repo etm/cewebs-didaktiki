@@ -1,0 +1,604 @@
+== Διδακτικη and Temml
+
+Διδακτικη is this wiki, pronounced Didaktiki. Its formulas are written in LaTeX syntax and are turned into MathML, the mathematics markup language, by [https://temml.org|Temml] in the browser. All current browsers display MathML, using the math font of the system.
+
+[toc]
+
+The formulas are rendered by [https://temml.org|Temml], written by Ron Kok and published under the MIT license ([https://github.com/ronkok/Temml|source code]). Temml started as a fork of [https://katex.org|KaTeX] and turns LaTeX into MathML, so the browser does the layout. Thanks to its authors!
+
+Every formula on this page works, so you see how the commands look in your browser. The complete list of commands is in [https://temml.org/docs/en/supported|Temml's documentation]. Examples added by CC, some are taken from the AMSTeX documentation.
+
+=== Basics
+
+Temml's notation is LaTeX's math notation, including the AMS extensions. Text inside a formula is written with \text{...} (there is no \mbox). Macros can be defined with \def, but only for the formula they are defined in.
+
+To obtain the mathematical symbols and formulas in Διδακτικη (Didaktiki) you have to put the code either in between two $ signs (inline), or, to get a centered formula, in between an \[ - \] pair on a single line(!!), just like in plain LaTeX.
+
+The following code
+
+ A simple formula like $a^2+b^2=c^2$ does not always hold
+ but a centered formula may look nice:
+ \[\sum_{k=1}^n k=\frac{n\cdot(n+1)}{2}\]
+
+is rendered as
+
+A simple formula like $a^2+b^2=c^2$ does not always hold
+but a centered formula may look nice:
+\[\sum_{k=1}^n k=\frac{n\cdot(n+1)}{2}\]
+
+Without JavaScript the formulas are shown as their LaTeX code.
+
+=== Links
+
+* [https://temml.org]
+* [https://temml.org/docs/en/supported]
+* [https://github.com/ronkok/Temml]
+* [https://developer.mozilla.org/en-US/docs/Web/MathML]
+* [https://www.w3.org/Math/]
+
+=== Greek Letters
+
+$\alpha, \beta, \gamma, \delta, \epsilon, \backepsilon, \varepsilon, \zeta, \eta, \theta, \vartheta, \iota, \kappa, \varkappa, \lambda, \mu, \nu, \xi, \omicron, \pi, \varpi, \rho, \varrho, \sigma, \varsigma, \tau, \upsilon, \phi, \varphi, \chi, \psi, \omega, \Alpha, \Beta, \Gamma, \Delta, \Zeta, \Eta, \Theta, \Iota, \Kappa, \Lambda, \Mu, \Nu, \Xi, \Pi, \Rho, \Sigma, \Tau, \Upsilon, \Phi, \Psi, \Omega, \mho $
+
+
+|| ||\Alpha,   \alpha   || $\Alpha,   \alpha   $ ||  ||\Xi,       \xi     || $\Xi,       \xi     $ ||  ||
+|| ||\Beta,    \beta    || $\Beta,    \beta    $ ||  || O,        \omicron|| $ O,        \omicron$ ||  ||
+|| ||\Gamma,   \gamma   || $\Gamma,   \gamma   $ ||  ||\Pi,       \pi     || $\Pi,       \pi     $ ||  ||
+|| ||\Delta,   \delta   || $\Delta,   \delta   $ ||  ||\varpi             || $\varpi             $ ||  ||
+|| ||\Epsilon, \epsilon || $\Epsilon, \epsilon $ ||  ||\Rho,      \rho    || $\Rho,      \rho    $ ||  ||
+|| ||\varepsilon        || $\varepsilon        $ ||  ||\varrho            || $\varrho            $ ||  ||
+|| ||\Zeta,    \zeta    || $\Zeta,    \zeta    $ ||  ||\Sigma,    \sigma  || $\Sigma,    \sigma  $ ||  ||
+|| ||\Eta,     \eta     || $\Eta,     \eta     $ ||  ||\varsigma          || $\varsigma          $ ||  ||
+|| ||\Theta,   \theta   || $\Theta,   \theta   $ ||  ||\Tau,      \tau    || $\Tau,      \tau    $ ||  ||
+|| ||\vartheta          || $\vartheta          $ ||  ||\Upsilon,  \upsilon|| $\Upsilon,  \upsilon$ ||  ||
+|| ||\Iota,    \iota    || $\Iota,    \iota    $ ||  ||\Phi,      \phi    || $\Phi,      \phi    $ ||  ||
+|| ||\Kappa,   \kappa   || $\Kappa,   \kappa   $ ||  ||\varphi            || $\varphi            $ ||  ||
+|| ||\varkappa          || $\varkappa          $ ||  || X,        \chi    || $X,         \chi    $ ||  ||
+|| ||\Lambda,   \lambda || $\Lambda,   \lambda $ ||  ||\Psi,      \psi    || $\Psi,      \psi    $ ||  ||
+|| ||\Mu,       \mu     || $\Mu,       \mu     $ ||  ||\Omega,    \omega  || $\Omega,    \omega  $ ||  ||
+|| ||\Nu,       \nu     || $\Nu,       \nu     $ ||  ||\backepsilon       || $\backepsilon       $ ||  ||
+[border]
+
+
+=== Symbols
+
+$\aleph,\beth,\ell,\hbar,\Im,\imath,\jmath,\eth,\Re,\wp,\infty,\emptyset =\varnothing$
+
+|| || \aleph                     || $ \aleph                  $ || ||
+|| || \beth                      || $ \beth                   $ || ||
+|| || \ell                       || $ \ell                    $ || ||
+|| || \hbar                      || $ \hbar                   $ || ||
+|| || \Im                        || $ \Im                     $ || ||
+|| || \imath                     || $ \imath                  $ || ||
+|| || \jmath                     || $ \jmath                  $ || ||
+|| || \eth                       || $ \eth                    $ || ||
+|| || \Re                        || $ \Re                     $ || ||
+|| || \wp                        || $ \wp                     $ || ||
+|| || \infty                     || $ \infty                  $ || ||
+|| || \emptyset =\varnothing     || $ \emptyset =\varnothing  $ || ||
+|| || \digamma                   || $ \digamma                $ || ||
+[border]
+
+
+=== Mathematical Functions
+
+$\arccos,\arcsin,\arctan,\arg,\cos,\cosh,\cot,\coth,\csc,\deg,\det,\dim,\exp,\gcd,\inf,\hom,\ker,\lg,\lim,\liminf,\limsup,\ln,\log,\max,\min,\Pr,\sec,\sin,\sinh,\sup,\tan,\tanh $
+
+
+|| ||\arccos || $\arccos$ || ||\lg      || $\lg    $ || ||
+|| ||\arcsin || $\arcsin$ || ||\lim     || $\lim   $ || ||
+|| ||\arctan || $\arctan$ || ||\liminf  || $\liminf$ || ||
+|| ||\arg    || $\arg   $ || ||\limsup  || $\limsup$ || ||
+|| ||\cos    || $\cos   $ || ||\ln      || $\ln    $ || ||
+|| ||\cosh   || $\cosh  $ || ||\log     || $\log   $ || ||
+|| ||\cot    || $\cot   $ || ||\max     || $\max   $ || ||
+|| ||\coth   || $\coth  $ || ||\min     || $\min   $ || ||
+|| ||\csc    || $\csc   $ || ||a \bmod b|| $a \bmod b$ || ||
+|| ||\deg    || $\deg   $ || ||a \pmod{5}|| $a \pmod{5}$|| ||
+|| ||\det    || $\det   $ || ||\Pr      || $\Pr    $ || ||
+|| ||\dim    || $\dim   $ || ||\sec     || $\sec   $ || ||
+|| ||\exp    || $\exp   $ || ||\sin     || $\sin   $ || ||
+|| ||\gcd    || $\gcd   $ || ||\sinh    || $\sinh  $ || ||
+|| ||\inf    || $\inf   $ || ||\sup     || $\sup   $ || ||
+|| ||\hom    || $\hom   $ || ||\tan     || $\tan   $ || ||
+|| ||\ker    || $\ker   $ || ||\tanh    || $\tanh  $ || ||
+[border]
+
+
+=== Arrows
+
+|| ||\rightarrow          || $\rightarrow         $ || ||\dashrightarrow      || $\dashrightarrow     $ || ||
+|| ||\to                  || $\to                 $ || ||\curvearrowleft      || $\curvearrowleft     $ || ||
+|| ||\longrightarrow      || $\longrightarrow     $ || ||\curvearrowright     || $\curvearrowright    $ || ||
+|| ||\Rightarrow          || $\Rightarrow         $ || ||\downdownarrows      || $\downdownarrows     $ || ||
+|| ||\implies             || $\implies            $ || ||\leftleftarrows      || $\leftleftarrows     $ || ||
+|| ||\hookrightarrow      || $\hookrightarrow     $ || ||\leftrightarrows     || $\leftrightarrows    $ || ||
+|| ||\mapsto              || $\mapsto             $ || ||\circlearrowleft     || $\circlearrowleft    $ || ||
+|| ||\leftarrow           || $\leftarrow          $ || ||\circlearrowright    || $\circlearrowright   $ || ||
+|| ||\longleftarrow       || $\longleftarrow      $ || ||\leftarrowtail       || $\leftarrowtail      $ || ||
+|| ||\Leftarrow           || $\Leftarrow          $ || ||\rightarrowtail      || $\rightarrowtail     $ || ||
+|| ||\impliedby           || $\impliedby          $ || ||\Lleftarrow          || $\Lleftarrow         $ || ||
+|| ||\hookleftarrow       || $\hookleftarrow      $ || ||\Rrightarrow         || $\Rrightarrow        $ || ||
+|| ||\leftrightarrow      || $\leftrightarrow     $ || ||\looparrowleft       || $\looparrowleft      $ || ||
+|| ||\Leftrightarrow      || $\Leftrightarrow     $ || ||\looparrowright      || $\looparrowright     $ || ||
+|| ||\Longleftrightarrow  || $\Longleftrightarrow $ || ||\Lsh                 || $\Lsh                $ || ||
+|| ||\iff                 || $\iff                $ || ||\Rsh                 || $\Rsh                $ || ||
+|| ||\nearrow             || $\nearrow            $ || ||\twoheadleftarrow    || $\twoheadleftarrow   $ || ||
+|| ||\nwarrow             || $\nwarrow            $ || ||\twoheadrightarrow   || $\twoheadrightarrow  $ || ||
+|| ||\searrow             || $\searrow            $ || ||\nLeftarrow          || $\nLeftarrow         $ || ||
+|| ||\swarrow             || $\swarrow            $ || ||\nleftarrow          || $\nleftarrow         $ || ||
+|| ||\downarrow           || $\downarrow          $ || ||\nLeftrightarrow     || $\nLeftrightarrow    $ || ||
+|| ||\Downarrow           || $\Downarrow          $ || ||\nleftrightarrow     || $\nleftrightarrow    $ || ||
+|| ||\Uparrow             || $\Uparrow            $ || ||\nRightarrow         || $\nRightarrow        $ || ||
+|| ||\Updownarrow         || $\Updownarrow        $ || ||\nrightarrow         || $\nrightarrow        $ || ||
+|| ||\rightsquigarrow     || $\rightsquigarrow    $ || ||\downharpoonleft     || $\downharpoonleft    $ || ||
+|| ||\leftrightsquigarrow || $\leftrightsquigarrow$ || ||\downharpoonright    || $\downharpoonright   $ || ||
+|| ||\upuparrows          || $\upuparrows         $ || ||\leftrightharpoons   || $\leftrightharpoons  $ || ||
+|| ||\rightleftarrows     || $\rightleftarrows    $ || ||\rightleftharpoons   || $\rightleftharpoons  $ || ||
+|| ||\rightrightarrows    || $\rightrightarrows   $ || ||\upharpoonleft       || $\upharpoonleft      $ || ||
+|| ||\dashleftarrow       || $\dashleftarrow      $ || ||\upharpoonright      || $\upharpoonright     $ || ||
+[border]
+
+Arrows with text above or below are written as \xrightarrow{text} and \xleftarrow{text}: $A \xrightarrow{f} B \xleftarrow{g} C$
+
+=== Delimiters
+
+|| || (,),[,]          || $ (,),[,]          $ || ||  \lfloor       || $ \lfloor       $ || ||
+|| || \langle = \lang  || $ \langle = \lang  $ || ||  \rfloor       || $ \rfloor       $ || ||
+|| || \rangle = \rang  || $ \rangle = \rang  $ || ||  \uparrow      || $ \uparrow      $ || ||
+|| || \lbrace = \{     || $ \lbrace = \{     $ || ||  \downarrow    || $ \downarrow    $ || ||
+|| || \rbrace = \}     || $ \rbrace = \}     $ || ||  \updownarrow  || $ \updownarrow  $ || ||
+|| || \lceil           || $ \lceil           $ || ||  \vert = |,    || $ \vert = |,    $ || ||
+|| || \rceil           || $ \rceil           $ || ||  \Vert = \|    || $ \Vert = \|    $ || ||
+[border]
+
+In TeX, delimiters are non-stretchy, by default. Stretchy delimiters are obtained with \left&lt;delim&gt; and \right&lt;delim&gt;. Each \left&lt;delim&gt; must be matched with a corresponding \right&lt;delim&gt;. If you don't want a visible matching delimiter, you can match with the invisible delimiters, \left. and \right.  .
+
+Fixed-size large delimiters are generated with the modifiers
+
+ \big    \Big    \bigg    \Bigg
+ \bigl   \Bigl   \biggl   \Biggl
+ \bigr   \Bigr   \biggr   \Biggr
+
+For example, \Biggr) generates $\Biggr)$, a very large (3× natural size) right parenthesis; \bigl\vert generates $\bigl\vert$, a large (1.2× natural size) left vertical bar.
+
+
+=== Operators
+
+|| || \amalg                 || $ \amalg                  $ ||
+|| || \angle                 || $ \angle                  $ ||
+|| || \measuredangle         || $ \measuredangle          $ ||
+|| || \sphericalangle        || $ \sphericalangle         $ ||
+|| || \approx                || $ \approx                 $ ||
+|| || \approxeq              || $ \approxeq               $ ||
+|| || \thickapprox           || $ \thickapprox            $ ||
+|| || \ast                   || $ \ast                    $ ||
+|| || \asymp                 || $ \asymp                  $ ||
+|| || \backslash             || $ \backslash              $ ||
+|| || \because               || $ \because                $ ||
+|| || \between               || $ \between                $ ||
+|| || \bot                   || $ \bot                    $ ||
+|| || \boxminus              || $ \boxminus               $ ||
+|| || \boxplus               || $ \boxplus                $ ||
+|| || \boxtimes              || $ \boxtimes               $ ||
+|| || \boxdot                || $ \boxdot                 $ ||
+|| || \bowtie                || $ \bowtie                 $ ||
+|| || \bullet                || $ \bullet                 $ ||
+|| || \cap                   || $ \cap                    $ ||
+|| || \cup                   || $ \cup                    $ ||
+|| || \Cap                   || $ \Cap                    $ ||
+|| || \Cup                   || $ \Cup                    $ ||
+|| || \cdot                  || $ \cdot                   $ ||
+|| || \circledast            || $ \circledast             $ ||
+|| || \circledcirc           || $ \circledcirc            $ ||
+|| || \circleddash           || $ \circleddash            $ ||
+|| || \clubsuit              || $ \clubsuit               $ ||
+|| || \curlyvee              || $ \curlyvee               $ ||
+|| || \curlywedge            || $ \curlywedge             $ ||
+|| || \diamondsuit           || $ \diamondsuit            $ ||
+|| || \divideontimes         || $ \divideontimes          $ ||
+|| || \dotplus               || $ \dotplus                $ ||
+|| || \heartsuit             || $ \heartsuit              $ ||
+|| || \spadesuit             || $ \spadesuit              $ ||
+|| || \circ                  || $ \circ                   $ ||
+|| || \bigcirc               || $ \bigcirc                $ ||
+|| || \cong                  || $ \cong                   $ ||
+|| || \ncong                 || $ \ncong                  $ ||
+|| || \dagger                || $ \dagger                 $ ||
+|| || \ddagger               || $ \ddagger                $ ||
+|| || \dashv                 || $ \dashv                  $ ||
+|| || \Vdash                 || $ \Vdash                  $ ||
+|| || \vDash                 || $ \vDash                  $ ||
+|| || \nvDash                || $ \nvDash                 $ ||
+|| || \VDash                 || $ \VDash                  $ ||
+|| || \nVDash                || $ \nVDash                 $ ||
+|| || \vdash                 || $ \vdash                  $ ||
+|| || \nvdash                || $ \nvdash                 $ ||
+|| || \Vvdash                || $ \Vvdash                 $ ||
+|| || \Diamond               || $ \Diamond                $ ||
+|| || \diamond               || $ \diamond                $ ||
+|| || \div                   || $ \div                    $ ||
+|| || \equiv                 || $ \equiv                  $ ||
+|| || \eqcirc                || $ \eqcirc                 $ ||
+|| || \neq = \ne             || $ \neq = \ne              $ ||
+|| || \Bumpeq                || $ \Bumpeq                 $ ||
+|| || \bumpeq                || $ \bumpeq                 $ ||
+|| || \circeq                || $ \circeq                 $ ||
+|| || \doteq                 || $ \doteq                  $ ||
+|| || \doteqdot              || $ \doteqdot               $ ||
+|| || \fallingdotseq         || $ \fallingdotseq          $ ||
+|| || \risingdotseq          || $ \risingdotseq           $ ||
+|| || \exists                || $ \exists                 $ ||
+|| || \nexists               || $ \nexists                $ ||
+|| || \flat                  || $ \flat                   $ ||
+|| || \forall                || $ \forall                 $ ||
+|| || \frown                 || $ \frown                  $ ||
+|| || \smallfrown            || $ \smallfrown             $ ||
+|| || \gt                    || $ \gt                     $ ||
+|| || \ngtr                  || $ \ngtr                   $ ||
+|| || \gg                    || $ \gg                     $ ||
+|| || \ggg                   || $ \ggg                    $ ||
+|| || \geq = \ge             || $ \geq = \ge              $ ||
+|| || \ngeq                  || $ \ngeq                   $ ||
+|| || \geqq                  || $ \geqq                   $ ||
+|| || \ngeqq                 || $ \ngeqq                  $ ||
+|| || \geqslant              || $ \geqslant               $ ||
+|| || \ngeqslant             || $ \ngeqslant              $ ||
+|| || \eqslantgtr            || $ \eqslantgtr             $ ||
+|| || \gneq                  || $ \gneq                   $ ||
+|| || \gneqq                 || $ \gneqq                  $ ||
+|| || \gnapprox              || $ \gnapprox               $ ||
+|| || \gnsim                 || $ \gnsim                  $ ||
+|| || \gtrapprox             || $ \gtrapprox              $ ||
+|| || \gtrsim                || $ \gtrsim                 $ ||
+|| || \gtrdot                || $ \gtrdot                 $ ||
+|| || \gtreqless             || $ \gtreqless              $ ||
+|| || \gtreqqless            || $ \gtreqqless             $ ||
+|| || \gtrless               || $ \gtrless                $ ||
+|| || \gvertneqq             || $ \gvertneqq              $ ||
+|| || \in                    || $ \in                     $ ||
+|| || \notin                 || $ \notin                  $ ||
+|| || \ni                    || $ \ni                     $ ||
+|| || \notni                 || $ \notni                  $ ||
+|| || \intercal              || $ \intercal               $ ||
+|| || \invamp = \parr        || $ \invamp = \parr         $ ||
+|| || \lhd                   || $ \lhd                    $ ||
+|| || \unlhd                 || $ \unlhd                  $ ||
+|| || \leftthreetimes        || $ \leftthreetimes         $ ||
+|| || \rightthreetimes       || $ \rightthreetimes        $ ||
+|| || \lt                    || $ \lt                     $ ||
+|| || \nless                 || $ \nless                  $ ||
+|| || \ll                    || $ \ll                     $ ||
+|| || \lll                   || $ \lll                    $ ||
+|| || \leq = \le             || $ \leq = \le              $ ||
+|| || \nleq                  || $ \nleq                   $ ||
+|| || \leqq                  || $ \leqq                   $ ||
+|| || \nleqq                 || $ \nleqq                  $ ||
+|| || \leqslant              || $ \leqslant               $ ||
+|| || \nleqslant             || $ \nleqslant              $ ||
+|| || \eqslantless           || $ \eqslantless            $ ||
+|| || \lessapprox            || $ \lessapprox             $ ||
+|| || \lessdot               || $ \lessdot                $ ||
+|| || \lesseqgtr             || $ \lesseqgtr              $ ||
+|| || \lesseqqgtr            || $ \lesseqqgtr             $ ||
+|| || \lessgtr               || $ \lessgtr                $ ||
+|| || \lesssim               || $ \lesssim                $ ||
+|| || \lnapprox              || $ \lnapprox               $ ||
+|| || \lneq                  || $ \lneq                   $ ||
+|| || \lneqq                 || $ \lneqq                  $ ||
+|| || \lnsim                 || $ \lnsim                  $ ||
+|| || \ltimes                || $ \ltimes                 $ ||
+|| || \lvertneqq             || $ \lvertneqq              $ ||
+|| || \lozenge               || $ \lozenge                $ ||
+|| || \blacklozenge          || $ \blacklozenge           $ ||
+|| || \mid = \shortmid       || $ \mid = \shortmid        $ ||
+|| || \nmid                  || $ \nmid                   $ ||
+|| || \nshortmid             || $ \nshortmid              $ ||
+|| || \models                || $ \models                 $ ||
+|| || \multimap              || $ \multimap               $ ||
+|| || \nabla                 || $ \nabla                  $ ||
+|| || \natural               || $ \natural                $ ||
+|| || \not  = \neg           || $ \not  = \neg            $ ||
+|| || \odot                  || $ \odot                   $ ||
+|| || \otimes                || $ \otimes                 $ ||
+|| || \oplus                 || $ \oplus                  $ ||
+|| || \ominus                || $ \ominus                 $ ||
+|| || \oslash                || $ \oslash                 $ ||
+|| || \parallel              || $ \parallel               $ ||
+|| || \nparallel             || $ \nparallel              $ ||
+|| || \shortparallel         || $ \shortparallel          $ ||
+|| || \nshortparallel        || $ \nshortparallel         $ ||
+|| || \partial               || $ \partial                $ ||
+|| || \Perp                  || $ \Perp                   $ ||
+|| || \perp                  || $ \perp                   $ ||
+|| || \pitchfork             || $ \pitchfork              $ ||
+|| || \pm                    || $ \pm                     $ ||
+|| || \mp                    || $ \mp                     $ ||
+|| || \prec                  || $ \prec                   $ ||
+|| || \nprec                 || $ \nprec                  $ ||
+|| || \precapprox            || $ \precapprox             $ ||
+|| || \precnapprox           || $ \precnapprox            $ ||
+|| || \preceq                || $ \preceq                 $ ||
+|| || \npreceq               || $ \npreceq                $ ||
+|| || \preccurlyeq           || $ \preccurlyeq            $ ||
+|| || \curlyeqprec           || $ \curlyeqprec            $ ||
+|| || \precsim               || $ \precsim                $ ||
+|| || \precnsim              || $ \precnsim               $ ||
+|| || \prime                 || $ \prime                  $ ||
+|| || \backprime             || $ \backprime              $ ||
+|| || \propto                || $ \propto                 $ ||
+|| || \varpropto             || $ \varpropto              $ ||
+|| || \rhd                   || $ \rhd                    $ ||
+|| || \unrhd                 || $ \unrhd                  $ ||
+|| || \rtimes                || $ \rtimes                 $ ||
+|| || \setminus              || $ \setminus               $ ||
+|| || \smallsetminus         || $ \smallsetminus          $ ||
+|| || \sharp                 || $ \sharp                  $ ||
+|| || \sim                   || $ \sim                    $ ||
+|| || \nsim                  || $ \nsim                   $ ||
+|| || \backsim               || $ \backsim                $ ||
+|| || \simeq                 || $ \simeq                  $ ||
+|| || \backsimeq             || $ \backsimeq              $ ||
+|| || \thicksim              || $ \thicksim               $ ||
+|| || \smile                 || $ \smile                  $ ||
+|| || \smallsmile            || $ \smallsmile             $ ||
+|| || \sslash                || $ \sslash                 $ ||
+|| || \subset                || $ \subset                 $ ||
+|| || \nsubset               || $ \nsubset                $ ||
+|| || \subseteq              || $ \subseteq               $ ||
+|| || \nsubseteq             || $ \nsubseteq              $ ||
+|| || \subseteqq             || $ \subseteqq              $ ||
+|| || \nsubseteqq            || $ \nsubseteqq             $ ||
+|| || \subsetneq             || $ \subsetneq              $ ||
+|| || \subsetneqq            || $ \subsetneqq             $ ||
+|| || \varsubsetneq          || $ \varsubsetneq           $ ||
+|| || \varsubsetneqq         || $ \varsubsetneqq          $ ||
+|| || \Subset                || $ \Subset                 $ ||
+|| || \succ                  || $ \succ                   $ ||
+|| || \nsucc                 || $ \nsucc                  $ ||
+|| || \succeq                || $ \succeq                 $ ||
+|| || \nsucceq               || $ \nsucceq                $ ||
+|| || \succapprox            || $ \succapprox             $ ||
+|| || \succnapprox           || $ \succnapprox            $ ||
+|| || \succcurlyeq           || $ \succcurlyeq            $ ||
+|| || \curlyeqsucc           || $ \curlyeqsucc            $ ||
+|| || \succsim               || $ \succsim                $ ||
+|| || \succnsim              || $ \succnsim               $ ||
+|| || \supset                || $ \supset                 $ ||
+|| || \nsupset               || $ \nsupset                $ ||
+|| || \supseteq              || $ \supseteq               $ ||
+|| || \nsupseteq             || $ \nsupseteq              $ ||
+|| || \supseteqq             || $ \supseteqq              $ ||
+|| || \supsetneq             || $ \supsetneq              $ ||
+|| || \supsetneqq            || $ \supsetneqq             $ ||
+|| || \varsupsetneq          || $ \varsupsetneq           $ ||
+|| || \varsupsetneqq         || $ \varsupsetneqq          $ ||
+|| || \Supset                || $ \Supset                 $ ||
+|| || \square = \Box         || $ \square = \Box          $ ||
+|| || \blacksquare           || $ \blacksquare            $ ||
+|| || \sqcup                 || $ \sqcup                  $ ||
+|| || \sqcap                 || $ \sqcap                  $ ||
+|| || \sqsubset              || $ \sqsubset               $ ||
+|| || \sqsubseteq            || $ \sqsubseteq             $ ||
+|| || \sqsupset              || $ \sqsupset               $ ||
+|| || \sqsupseteq            || $ \sqsupseteq             $ ||
+|| || \star                  || $ \star                   $ ||
+|| || \bigstar               || $ \bigstar                $ ||
+|| || \therefore             || $ \therefore              $ ||
+|| || \times                 || $ \times                  $ ||
+|| || \top                   || $ \top                    $ ||
+|| || \triangle              || $ \triangle               $ ||
+|| || \triangledown          || $ \triangledown           $ ||
+|| || \triangleleft          || $ \triangleleft           $ ||
+|| || \triangleright         || $ \triangleright          $ ||
+|| || \blacktriangle         || $ \blacktriangle          $ ||
+|| || \blacktriangledown     || $ \blacktriangledown      $ ||
+|| || \bigtriangleup         || $ \bigtriangleup          $ ||
+|| || \bigtriangledown       || $ \bigtriangledown        $ ||
+|| || \blacktriangleleft     || $ \blacktriangleleft      $ ||
+|| || \blacktriangleright    || $ \blacktriangleright     $ ||
+|| || \ntriangleleft         || $ \ntriangleleft          $ ||
+|| || \ntriangleright        || $ \ntriangleright         $ ||
+|| || \ntrianglelefteq       || $ \ntrianglelefteq        $ ||
+|| || \ntrianglerighteq      || $ \ntrianglerighteq       $ ||
+|| || \trianglelefteq        || $ \trianglelefteq         $ ||
+|| || \trianglerighteq       || $ \trianglerighteq        $ ||
+|| || \triangleq             || $ \triangleq              $ ||
+|| || \vartriangleleft       || $ \vartriangleleft        $ ||
+|| || \vartriangleright      || $ \vartriangleright       $ ||
+|| || \uplus                 || $ \uplus                  $ ||
+|| || \vee                   || $ \vee                    $ ||
+|| || \veebar                || $ \veebar                 $ ||
+|| || \wedge                 || $ \wedge                  $ ||
+|| || \barwedge              || $ \barwedge               $ ||
+|| || \doublebarwedge        || $ \doublebarwedge         $ ||
+|| || \wr                    || $ \wr                     $ ||
+|| || \coloneqq              || $ \coloneqq               $ ||
+|| || \Coloneqq              || $ \Coloneqq               $ ||
+|| || \coloneq               || $ \coloneq                $ ||
+|| || \Coloneq               || $ \Coloneq                $ ||
+|| || \eqqcolon              || $ \eqqcolon               $ ||
+|| || \Eqqcolon              || $ \Eqqcolon               $ ||
+|| || \eqcolon               || $ \eqcolon                $ ||
+|| || \Eqcolon               || $ \Eqcolon                $ ||
+|| || \colonapprox           || $ \colonapprox            $ ||
+|| || \Colonapprox           || $ \Colonapprox            $ ||
+|| || \colonsim              || $ \colonsim               $ ||
+|| || \Colonsim              || $ \Colonsim               $ ||
+|| || \dblcolon              || $ \dblcolon               $ ||
+[border]
+
+In keeping with AMSLaTeX rather than MathML's conventions, \smallsetminus (﹨ = U+FE68) is designated as a small (non-stretchy) reverse solidus,
+\backslash is a reverse solidus (\ = U+005C). \setminus (∖ = U+2216) is stretchy.
+
+=== Dots
+
+$\dots,\ldots,\cdots,\ddots,\vdots,\colon$
+
+|| ||  \dots   || $ \dots  $  || ||
+|| ||  \ldots  || $ \ldots $  || ||
+|| ||  \cdots  || $ \cdots $  || ||
+|| ||  \ddots  || $ \ddots $  || ||
+|| ||  \vdots  || $ \vdots $  || ||
+|| ||  \colon  || $A\colon B$  || ||
+[border]
+
+While &quot;:&quot; is allowed in mathmode, it doesn't produce the desired spacing for, e.g., $f\colon A\to B$. Use \colon, instead.
+
+=== Large Math Operators and Integrals
+
+$\bigcup,\bigcap,\bigodot,\bigoplus,\bigotimes=\Otimes,\bigsqcup,\biguplus,\bigwedge=\Wedge, \bigvee = \Vee, \coprod, \prod, \sum,\int,\iint,\iiint,\iiiint,\oint$
+
+|| ||  \bigcup                               || $  \bigcup                               $  || ||  \coprod                               || $  \coprod                               $  || ||
+|| ||  \bigcap                               || $  \bigcap                               $  || ||  \prod                                 || $  \prod                                 $  || ||
+|| ||  \bigodot                              || $  \bigodot                              $  || ||  \sum                                  || $  \sum                                  $  || ||
+|| ||  \bigoplus                             || $  \bigoplus                             $  || ||  \int                                  || $  \int                                  $  || ||
+|| ||  \bigotimes = \Otimes                  || $  \bigotimes = \Otimes                  $  || ||  \iint                                 || $  \iint                                 $  || ||
+|| ||  \bigsqcup                             || $  \bigsqcup                             $  || ||  \iiint                                || $  \iiint                                $  || ||
+|| ||  \biguplus                             || $  \biguplus                             $  || ||  \iiiint                               || $  \iiiint                               $  || ||
+|| ||  \bigwedge = \Wedge                    || $  \bigwedge = \Wedge                    $  || ||  \oint                                 || $  \oint                                 $  || ||
+|| ||  \bigvee = \Vee                        || $  \bigvee = \Vee                        $  || ||                                        ||                                             || ||
+[border]
+
+=== Sizes and Styles
+
+|| || \displaystyle      \frac{a}{b}  || $ \displaystyle      \frac{a}{b}    $ || ||
+|| || \textstyle         \frac{a}{b}  || $ \textstyle         \frac{a}{b}    $ || ||
+|| || \scriptstyle       \frac{a}{b}  || $ \scriptstyle       \frac{a}{b}    $ || ||
+|| || \scriptscriptstyle \frac{a}{b}  || $ \scriptscriptstyle \frac{a}{b}    $ || ||
+|| || \scriptsize        \frac{a}{b}  || $ \scriptsize        \frac{a}{b}    $ || ||
+|| || \mathit{A}                    || $ \mathit{A}                      $ || ||
+|| || \mathbf{A} = \boldsymbol{A}   || $ \mathbf{A} = \boldsymbol{A}     $ || ||
+|| || \mathrm{A}                    || $ \mathrm{A}                      $ || ||
+|| || \mathsf{A}                    || $ \mathsf{A}                      $ || ||
+|| || \mathtt{A}                    || $ \mathtt{A}                      $ || ||
+|| || \mathbb{A}                    || $ \mathbb{A}                      $ || ||
+|| || \mathfrak{A}                  || $ \mathfrak{A}                    $ || ||
+|| || \mathcal{A}                   || $ \mathcal{A}                     $ || ||
+|| || \mathscr{A}                   || $ \mathscr{A}                     $ || ||
+|| || \text{A}                      || $ \text{A}                        $ || ||
+[border]
+
+=== Spaces
+
+|| || \, = \thinspace   || $|\,| = |\thinspace|$ || ||
+|| || \: = \medspace    || $|\:| = |\medspace|$ || ||
+|| || \; = \thickspace  || $|\;| = |\thickspace|$ || ||
+|| || \quad             || $|\quad|$ || ||
+|| || \qquad            || $|\qquad|$ || ||
+|| || I\!N = I\negthinspace N   || $|I\!N| = |I\negthinspace N|$ || ||
+|| || \phantom{AB}      || $|\phantom{AB}|$ || ||
+|| || \mathrlap{/}=     || $\mathrlap{/}=$ || ||
+|| || \mathllap{/}=     || $\mathllap{/}=$ || ||
+|| || \mathclap{/}=     || $\mathclap{/}=$ || ||
+|| || a\space b         || $|a\space b|$ || ||
+[border]
+
+=== Accents
+
+|| || \bar                        || $ \bar{A}                        $ || ||
+|| || \overline                   || $ \overline{A}                   $ || ||
+|| || \underline                  || $ \underline{A}                  $ || ||
+|| || \vec                        || $ \vec{A}                        $ || ||
+|| || \overrightarrow             || $ \overrightarrow{AB}            $ || ||
+|| || \dot                        || $ \dot{A}                        $ || ||
+|| || \ddot                       || $ \ddot{A}                       $ || ||
+|| || \dddot                      || $ \dddot{A}                      $ || ||
+|| || \ddddot                     || $ \ddddot{A}                     $ || ||
+|| || \tilde                      || $ \tilde{A}                      $ || ||
+|| || \widetilde                  || $ \widetilde{A}                  $ || ||
+|| || \check                      || $ \check{A}                      $ || ||
+|| || \widecheck                  || $ \widecheck{A}                  $ || ||
+|| || \hat                        || $ \hat{A}                        $ || ||
+|| || \widehat                    || $ \widehat{A}                    $ || ||
+|| || \cancel                     || $ \cancel{A}                     $ || ||
+|| || \boxed                      || $ \boxed{A}                      $ || ||
+[border]
+
+=== Fractions, Sub/Superscripts and Roots
+
+|| || \frac               || $ \frac{a}{b}              $ || ||
+|| || \tfrac              || $ \tfrac{a}{b}             $ || ||
+|| || \dfrac              || $ \dfrac{a}{b}             $ || ||
+|| || \cfrac              || $ \cfrac{1}{1+\cfrac{1}{x}} $ || ||
+|| || \binom              || $ \binom{a}{b}             $ || ||
+|| || \over               || $ {a\over b}             $ || ||
+|| || \atop               || $ {a\atop b}             $ || ||
+|| || \substack           || $ \sum_{\substack{0&lt;i&lt;m\\0&lt;j&lt;n}} P(i,j) $ || ||
+|| || \overbrace          || $ \overbrace{abc}         $ || ||
+|| || \underbrace         || $ \underbrace{abc}        $ || ||
+|| || \underset           || $ \underset{a}{b}         $ || ||
+|| || \overset=\stackrel  || $ \overset{a}{b}=\stackrel{a}{b} $ || ||
+|| || \prescript          || $ \prescript{a}{b}{c}     $ || ||
+|| || \sqrt               || $ \sqrt{5}              $ || ||
+|| || \sqrt[n]            || $ \sqrt[3]{5}           $ || ||
+|| || \operatorname       || $ \operatorname{X}      $ || ||
+|| || \mathop             || $ a\mathop{X}b            $ || ||
+|| || \mathbin            || $ a\mathbin{X}b           $ || ||
+|| || \mathrel            || $ a\mathrel{X}b           $ || ||
+[border]
+
+=== Environments
+
+\begin{env}…\end{env}
+
+where env is one of:
+matrix, pmatrix, bmatrix, Bmatrix, vmatrix, Vmatrix, smallmatrix, array, cases, dcases, rcases, aligned, gathered, and, only in block formulas, split, align, gather, multline, equation and CD.
+
+==== Examples
+
+|| || $F=\begin{cases}A&amp;B\\C&amp;D\end{cases}$ || F=\begin{cases}A&amp;B\\C&amp;D\end{cases} || ||
+|| || $\begin{aligned}L &amp; = \lim_{|x| \to \infty}\frac{\cos\frac{1}{x}\cdot\frac{-1}{x^2}}{\frac{-1}{x^2}}\\  &amp; = \lim_{|x| \to \infty} {\cos\frac 1x} \cdot \frac{-1}{x^2} \cdot \frac{x^2}{-1}\\   &amp; = \cos\frac 1{\infty} = \cos 0 = 1 \end{aligned}$ || \begin{aligned}L &amp; = \lim_{|x| \to \infty}\frac{\cos\frac{1}{x}\cdot\frac{-1}{x^2}}{\frac{-1}{x^2}}\\  &amp; = \lim_{|x| \to \infty} {\cos\frac 1x} \cdot \frac{-1}{x^2} \cdot \frac{x^2}{-1}\\   &amp; = \cos\frac 1{\infty} = \cos 0 = 1 \end{aligned} (align environment of AMSTeX)|| ||
+|| || $\begin{gathered}a_1=b_1+c_1\\a_2=b_2+c_2-d_2+e_2\end{gathered}$ || \begin{gathered}a_1=b_1+c_1\\a_2=b_2+c_2-d_2+e_2\end{gathered} (gather environment of AMSTeX)|| ||
+|| || $|x| = \begin{dcases}x &amp; x&gt;0\\-x &amp; x\le0\end{dcases}$ || |x| = \begin{dcases}x &amp; x&gt;0\\-x &amp; x\le0\end{dcases} || ||
+[border]
+
+|| || $\begin{matrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{matrix}$   || \begin{matrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{matrix}   || ||
+|| || $\begin{pmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{pmatrix}$ || \begin{pmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{pmatrix} || ||
+|| || $\begin{bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{bmatrix}$ || \begin{bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{bmatrix} || ||
+|| || $\begin{Bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{Bmatrix}$ || \begin{Bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{Bmatrix} || ||
+|| || $\begin{vmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{vmatrix}$ || \begin{vmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{vmatrix} || ||
+|| || $\begin{Vmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{Vmatrix}$ || \begin{Vmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{Vmatrix} || ||
+|| || $\begin{smallmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{smallmatrix}$  || \begin{smallmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{smallmatrix} || ||
+|| || $\left(\begin{smallmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{smallmatrix}\right)$  || \left(\begin{smallmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{smallmatrix}\right) ||  ||
+|| || $\begin{array}{c|c}a&amp;b\\\hline c&amp;d\end{array}$ || \begin{array}{c|c}a&amp;b\\\hline c&amp;d\end{array} ||  ||
+[border]
+
+Environments that only work in block formulas:
+ \[\begin{split}a&amp; =b+c-d\\&amp; \quad +e-f\\&amp; =g+h\\&amp; =i\end{split}\]
+\[\begin{split}a&amp; =b+c-d\\&amp; \quad +e-f\\&amp; =g+h\\&amp; =i\end{split}\]
+ \[\begin{CD} A @&gt;f&gt;&gt; B \\ @VgVV @VVhV \\ C @&gt;&gt;k&gt; D \end{CD}\]
+\[\begin{CD} A @&gt;f&gt;&gt; B \\ @VgVV @VVhV \\ C @&gt;&gt;k&gt; D \end{CD}\]
+
+=== Colours
+
+\color{colourspec} changes the current foreground colour.
+\colorbox{colourspec}{text} puts text on a coloured background.
+
+colourspec is either
+* an HTML named-colour:
+    aqua, black, blue, fuchsia, gray, green, lime, maroon, navy, olive, purple, red, silver, teal, white, or yellow
+* or is an RGB colour value:
+    #rgb or #rrggbb, where rgb or rrggbb is a 3- or 6-digit hexadecimal number.
+    #000000 is black, #FFFFFF is white, and #1AC=#11AACC.
+
+==== Examples
+
+|| || $a{b\color{red}c\color{#0F0}d}e$ || a{b\color{red}c\color{#0F0}d}e || ||
+|| || $a { b \color{red} \text{c} \color{#0F0} \text{d} } e$ || a { b \color{red} \text{c} \color{#0F0} \text{d} } e || ||
+|| || $a { b \colorbox{red}{c} \colorbox{#0F0}{d} } e$ || a { b \colorbox{red}{c} \colorbox{#0F0}{d} } e || ||
+[border]
+
+=== Chemistry
+
+Chemical formulas and equations are written with \ce:
+ $\ce{2H2 + O2 -&gt; 2H2O}$
+$\ce{2H2 + O2 -&gt; 2H2O}$
+
+=== Equation Numbering
+
+In a block formula, \tag{...} sets a number on the right:
+ \[x^2+y^2=r^2 \tag{1}\]
+\[x^2+y^2=r^2 \tag{1}\]
+
+To reference a block formula elsewhere on the page, give it a label as described on the [[Help]] page, and write [formula:label] in the text.

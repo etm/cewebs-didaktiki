@@ -51,7 +51,7 @@ module Didaktiki
         form_ :id => 'CEWebS_discuss', :action => @c.link('discuss'), :method => 'post' do
           input_ :type => 'hidden', :name => 'CEWebS_id', :value => ''
           div_ { input_ :class => 'size-max border', :type => 'text', :name => 'CEWebS_comment', :value => '' }
-          div_ { input_ :type => 'submit', :value => h(s('submit')) }
+          div_ { input_ :type => 'submit', :value => h_!(s('submit')) }
           nil
         end
         nil
@@ -82,7 +82,7 @@ module Didaktiki
     end #}}}
 
     def backlinks #{{{
-      h1_ { h(s('backlinks')) % capture { a_(:href => @c.link('show')) { @c.what } } }
+      h1_ { h_!(s('backlinks')) % capture_! { a_(:href => @c.link('show')) { @c.what } } }
       links = backlink_names
       return div_(s('backlinksempty')) if links.empty?
       ul_ do
@@ -97,8 +97,10 @@ module Didaktiki
       linked = doc.find('/main/page/link/@name').map(&:to_s)
       cell = { :class => 'margin-left-big margin-right-big' }
 
-      div_(:class => 'margin-top-huge') { @strings.sffind('pagesintro') }
-      div_ { a_ s('exportwiki'), :href => @c.link('exportwiki',nil,'file'); nil }
+      div_(:class => 'margin-top-huge') do
+        text_ h_!(s('pagesintro')) + ' '
+        a_peg_ s('exportwiki'), :href => @c.link('exportwiki',nil,'file')
+      end
       table_ :id => 'pages', :class => 'margin-top-huge' do
         thead_ do
           tr_ do
@@ -124,7 +126,7 @@ module Didaktiki
                 unless linked.include?(ele.attributes['name']) || exceptions.include?(ele.attributes['name'])
                   span_ s('orphan'), :class => 'urgent'
                   space_
-                  a_peg_ s('delete'), :onclick => "return confirm('#{h(s('deletewarn'))}');", :href => @c.link('delete',name), :'data-post' => 'true'
+                  a_peg_ s('delete'), :onclick => "return confirm('#{h_!(s('deletewarn'))}');", :href => @c.link('delete',name), :'data-post' => 'true'
                 end
                 nil
               end
@@ -158,14 +160,14 @@ module Didaktiki
             @c.storage.get_history(@c.custom.find('number(/custom/revisions)').to_i).reverse_each do |ele|
               tr_ do
                 td_(:class => 'margin-left-huge nowrap') do
-                  text_ h(s('revision')) + ' '
+                  text_ h_!(s('revision')) + ' '
                   a_ ele.rev, :href => @c.link('versionshow') + "&amp;CEWebS_rev=#{ele.rev}"
                 end
                 td_(cell) { input_ :type => 'radio', :name => 'CEWebS_from', :value => ele.rev, :checked => (ele.rev == current ? 'checked' : nil) }
                 td_(cell) { input_ :type => 'radio', :name => 'CEWebS_to', :value => ele.rev, :checked => (ele.rev == current-1 || current == 1 ? 'checked' : nil) }
                 td_ Time.parse(ele.modified).strftime(s('statusdate')), cell
                 td_(cell) do
-                  text_ h("#{ele.user} - #{ele.comment} ")
+                  text_ h_!("#{ele.user} - #{ele.comment} ")
                   span_ "(#{ele.action})", :class => 'urgent' if ele.action
                   nil
                 end
@@ -204,13 +206,13 @@ module Didaktiki
             { 'plock' => 'plock', 'alock' => 'alock', 'notexport' => 'exportnotpossible', 'discussion' => 'discussion' }.each do |name,string|
               div_ do
                 input_ :type => 'checkbox', :name => "CEWebS_#{name}", :value => 'true', :checked => (meta[name] ? 'checked' : nil)
-                text_ ' ' + h(s(string))
+                text_ ' ' + h_!(s(string))
               end
             end
             div_ :class => 'border-top' do
-              text_ h(s('name')) + ': '
+              text_ h_!(s('name')) + ': '
               input_ :type => 'text', :name => 'CEWebS_name', :value => @c.what
-              text_ ' ' + h(s('name_exp'))
+              text_ ' ' + h_!(s('name_exp'))
             end
           end
         end
@@ -232,9 +234,23 @@ module Didaktiki
         div_(:id => 'help', :class => 'border') { @strings.sffind('helptext') }
       end
 
+      # the text fills the page, the panels are at its bottom. All panels share one grid cell, the hidden
+      # ones still take up space, so the cell is as high as the highest of help and configuration.
+      # Images and files do not count (contain), they fill the cell and their lists scroll.
+      style_ <<~end
+        #content { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; }
+        #icontent { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 100%; grid-template-rows: minmax(10em,1fr) auto auto auto; }
+        #CEWebSEdit { display: contents; }
+        #CEWebS_text { box-sizing: border-box; height: 100%; resize: none; }
+        #configuration, #images, #files, #help { grid-row: 4; grid-column: 1; box-sizing: border-box; }
+        #help > ul { margin-bottom: 0; }
+        #images, #files { contain: size; display: flex; flex-direction: column; }
+        #images table, #files table { display: block; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+      end
+
       javascript_ <<~end
         function activate(on) {
-          ['images','files','help','configuration'].forEach(function(id) { document.getElementById(id).style.display = (id == on ? 'block' : 'none'); });
+          ['images','files','help','configuration'].forEach(function(id) { document.getElementById(id).style.visibility = (id == on ? '' : 'hidden'); });
         }
         function submitObject(form) {
           document.forms[form].CEWebS_text.value = document.forms['CEWebSEdit'].CEWebS_text.value;
@@ -282,7 +298,7 @@ module Didaktiki
               td_(cell) { name }
               td_ "#{ele.meta['width']}x#{ele.meta['height']}", cell if type == 'images'
               td_(cell) { a_peg_ s('delete'), :href => "javascript:delObject('#{id}','#{form}')" }
-              td_(:class => 'align-bottom important') { "[#{command}:#{name}|#{h(s("#{type}description"))}]" }
+              td_(:class => 'align-bottom important') { "[#{command}:#{name}|#{h_!(s("#{type}description"))}]" }
             end
           end
           nil

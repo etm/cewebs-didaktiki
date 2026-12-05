@@ -58,7 +58,8 @@ module Didaktiki
         when 'versions'
           CEWebS::Prepare.new(:cachekey => key.call(c.what,r.user), :authenticate => true)
         when 'pages'
-          CEWebS::Prepare.new(:cachekey => key.call(r.user), :authenticate => true)
+          # the page it was opened from, for [back]
+          CEWebS::Prepare.new(:cachekey => key.call(r.user,c.name('what')), :authenticate => true)
         when 'latex', 'html', 'edit', 'save', 'versionshow', 'diff', 'ascurrent', 'image', 'file', 'delete', 'discuss', 'exportwiki'
           CEWebS::Prepare.new(:cachekey => '', :authenticate => true)
         when 'aresource'
@@ -85,7 +86,7 @@ module Didaktiki
           CEWebS::Document.new(:content => view.render(:backlinks), :modified => modified)
         when 'pages'
           modified = r.newer(*c.files(File.join(c.path,'linking.xml'))) or return nil
-          CEWebS::Document.new(:content => view.render(:pages), :modified => modified)
+          CEWebS::Document.new(:content => view.render(:pages), :modified => modified, :access => c.name('what') == '' ? [] : [back(c)])
         when 'versions'
           return message(c,'accessdenied') unless c.access.edit?
           modified = r.newer(*c.files(c.storage.cpath + 'revisions.xml')) or return nil
@@ -158,7 +159,7 @@ module Didaktiki
         meta = page.meta
       end
       content = c.xhtml(text,s,s.current,meta['discussion'])[0]
-      access = [{ :href => c.link('pages',nil), :text => c.strings.sfind('pages') }]
+      access = [{ :href => c.link('pages'), :text => c.strings.sfind('pages') }]
       access << { :href => c.link('versions'), :text => c.strings.sfind('versions') } unless s.new?
       access << { :href => c.link('edit'), :text => c.strings.sfind('edit') }
       CEWebS::Document.new(
@@ -237,10 +238,13 @@ module Didaktiki
       file = upload(c) or return
       factor = 10 - c.r.raw('max').to_i.clamp(0,7)
       width, height = %w{maxwidth maxheight}.map { |m| c.custom.find("number(/custom/object/@#{m})").to_i }
-      png = ReDel::Image::shrink(file.data,width * factor / 10,height) or return
-      width, height = ReDel::Image::size(png)
+      width = width * factor / 10
+      # twice the pixels of the size it is shown at, so it is sharp on high resolution screens
+      png = ReDel::Image::shrink(file.data,width * 2,height * 2) or return
+      pw, ph = ReDel::Image::size(png)
+      scale = [1.0, width.to_f / pw, height.to_f / ph].min
       c.storage.add_object(file.value,file.data,nil,:images_orig)
-      c.storage.add_object(file.value,png,{ 'width' => width, 'height' => height },:images)
+      c.storage.add_object(file.value,png,{ 'width' => (pw * scale).round, 'height' => (ph * scale).round },:images)
     end #}}}
 
     def save(c,text,eid,comment,meta,base,name) #{{{

@@ -317,7 +317,8 @@ module Wiki
         ti
       end
       def mP_CODE(ts,ti,te)
-        temp = ti.gsub(/^ /,'')
+        # the space of the first line is already consumed by the pattern (ts)
+        temp = ti.gsub(/\n /,"\n")
         @tree.last.data = { :language => "", :label => "", :caption => "", :data => "" }
         temp.gsub!(/^\[language:([^\]]+)\][ \t]*\n/) do |m|
           @tree.last.data[:language] = $1
