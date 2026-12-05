@@ -190,13 +190,11 @@ module Didaktiki
       id      = c.r.raw('id').to_s
       if page && page.meta['discussion'] && comment != '' && id =~ /\A\d+\z/
         # positions are bytes, they are only known after the page has been created
-        position = c.xhtml(page.data,c.storage,c.storage.current,true)[1].discussion_pos[id.to_i]
-        if position
-          user = c.access.name == '' ? c.r.user : c.access.name
-          entry = "'''#{user}, #{Time.now.strftime(c.strings.sfind('discussiondate'))}:''' #{comment}\n\n"
-          text = page.data.b.insert([position,page.data.bytesize].min,entry.b).force_encoding('UTF-8')
-          c.storage.add_page(text.sub(/\s*\z/,''),'','Comment added',page.meta,user)
-        end
+        output = c.xhtml(page.data,c.storage,c.storage.current,true)[1]
+        user   = c.access.name == '' ? c.r.user : c.access.name
+        entry  = "'''#{user}, #{Time.now.strftime(c.strings.sfind('discussiondate'))}:''' #{comment}"
+        text   = output.add_comment(page.data,id.to_i,entry)
+        c.storage.add_page(text.sub(/\s*\z/,''),'','Comment added',page.meta,user) if text
       end
       redirect(c.link('show'))
     end #}}}

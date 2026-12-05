@@ -59,6 +59,19 @@ module Wiki
         @figures[oid] = @figure unless oid.nil?
       end #}}}
 
+      # text of the page with a new comment, which always is a paragraph of its own
+      def add_comment(text,id,comment) #{{{
+        position = @discussion_pos[id] or return
+        text   = text.b
+        before = text[0,position]
+        rest   = text[before.length..]
+        rest   = rest.sub(/\A[\t ]*(\n+|\z)/,'') unless before == '' || before.end_with?("\n")
+        gap    = if before.match?(/(\A|\n[\t ]*\n)\z/) then ''
+          else before.end_with?("\n") ? "\n" : "\n\n"
+        end
+        (before + gap + comment.b + "\n\n" + rest).force_encoding('UTF-8')
+      end #}}}
+
       private
 
       def escape(name); Wiki::Encoding::escape(name); end

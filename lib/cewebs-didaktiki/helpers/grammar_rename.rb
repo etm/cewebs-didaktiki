@@ -21,7 +21,7 @@ module Wiki
       
       def mP_LINK(ts,ti,te)
         comp = ti.split(/\|/,2)
-        @tree.last.data = [comp[0],comp.length > 1 ? comp[1] : nil]
+        @tree.last.data = [comp[0].to_s,comp.length > 1 ? comp[1] : nil]
         "" 
       end
     end

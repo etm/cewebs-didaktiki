@@ -1,6 +1,6 @@
 Gem::Specification.new do |s|
   s.name             = "cewebs-didaktiki"
-  s.version          = "3.0.0"
+  s.version          = "3.0.1"
   s.platform         = Gem::Platform::RUBY
   s.license          = "GPL-3.0-or-later"
   s.summary          = "Wiki for CEWebS"

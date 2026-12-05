@@ -19,7 +19,9 @@ module Wiki
       # label, border, center permutation
       LBC = /#{['(\[[^:\]]+:[^\]]+\])','(\[border\])','(\[center\])'].rxpm.map{|p|p.join('[\t ]*')}.join('|')}/
       BC = /#{['(\[border\])','(\[center\])'].rxpm.map{|p|p.join('[\t ]*')}.join('|')}/
-    
+      # end of a link, its text can contain [brackets]
+      LINKEND = /\A(?>[^\[\]\n]+|\[[^\[\]\n]*\])*\K\]|\]/
+
       #### Patterns ####
       #### Name of pattern has to be the first parameter to pattern ####
       #### According to the names the methods are selected ####
@@ -57,10 +59,10 @@ module Wiki
       P_COMMENT            = Pattern.new("P_COMMENT",            /!!/,                                        /!!/)
       P_EM                 = Pattern.new("P_EM",                 /''/,                                        /''/)
       P_LINK               = Pattern.new("P_LINK",               /\[\[/,                                      /\]\]/)
-      P_LINK_CEWEBS        = Pattern.new("P_LINK_CEWEBS",        /\[CEWebS:\/\/|\[cewebs:\/\//,               /\]/)
-      P_LINK_MAIL          = Pattern.new("P_LINK_MAIL",          /\[mailto:/,                                 /\]/)
-      P_LINK_WEB           = Pattern.new("P_LINK_WEB",           /\[(http|https|ftp):\/\//,                   /\]/)
-      P_FILE               = Pattern.new("P_FILE",               /\[file:/,                                   /\]/)
+      P_LINK_CEWEBS        = Pattern.new("P_LINK_CEWEBS",        /\[CEWebS:\/\/|\[cewebs:\/\//,               LINKEND)
+      P_LINK_MAIL          = Pattern.new("P_LINK_MAIL",          /\[mailto:/,                                 LINKEND)
+      P_LINK_WEB           = Pattern.new("P_LINK_WEB",           /\[(http|https|ftp):\/\//,                   LINKEND)
+      P_FILE               = Pattern.new("P_FILE",               /\[file:/,                                   LINKEND)
       P_STRONG             = Pattern.new("P_STRONG",             /'''/,                                       /'''/)
       P_TT                 = Pattern.new("P_TT",                 /%%/,                                        /%%/)
       P_RAWHIDE            = Pattern.new("P_RAWHIDE",            /\/\*\*/,                                    /\*\*\/|\z/)
@@ -87,7 +89,7 @@ module Wiki
       P_PINCLUDE           = Pattern.new("P_PINCLUDE",           /\[include:[\w-]+,[\w-]+/,                   /\](.*?)(\n|\z)/, true)
       P_INCLUDE            = Pattern.new("P_INCLUDE",            /\[include:[\w-]+,[\w-]+/,                   /\]/)
       P_STREAM             = Pattern.new("P_STREAM",             /\[stream:/,                                 /\]/)
-      P_COMPARTMENT        = Pattern.new("P_COMPARTMENT",        /\[compartment:/,                            /\]/)
+      P_COMPARTMENT        = Pattern.new("P_COMPARTMENT",        /\[compartment:/,                            LINKEND)
       P_USER_COMPARTMENTS  = Pattern.new("P_USER_COMPARTMENTS",  /\[user-compartments(:g[\d-]+)?\]/,          /(.*?)(\n|\z)/, true)
       P_TEAM_COMPARTMENTS  = Pattern.new("P_TEAM_COMPARTMENTS",  /\[team-compartments(:g[\d-]+)?\]/,          /(.*?)(\n|\z)/, true)
       P_GROUP_COMPARTMENTS = Pattern.new("P_GROUP_COMPARTMENTS", /\[group-compartments\]/,                    /(.*?)(\n|\z)/, true)
@@ -134,7 +136,7 @@ module Wiki
       
       def mP_LINK(ts,ti,te)
         comp = ti.split(/\|/,2)
-        t = comp[0].split(/#/,2)
+        t = comp[0].to_s.split(/#/,2)
         @tree.last.data = Array.new
         raise ReDel::TagError if t[0].nil?
         @tree.last.data[0] = t[0]

@@ -1,4 +1,5 @@
 require 'minitest/autorun'
+require 'timeout'
 require_relative '../lib/cewebs-didaktiki/helpers/parser'
 
 class TestHTML < Minitest::Test
@@ -43,6 +44,41 @@ class TestHTML < Minitest::Test
     out = page("[image:a.png|Text]\n[image:b.png]\n")
     assert_includes out, 'width="10" height="20" alt="Text"/>'
     assert_includes out, 'image-missing'
+  end
+
+  def test_unfinished_columns
+    out = Timeout.timeout(5) { page("a\n\n@@@\n== B\nc") }
+    assert_includes out, '@@@'
+    assert_includes out, 'B</h1>'
+  end
+
+  def test_separator_in_column
+    out = Timeout.timeout(5) { page("@@@\n== A\nx\n----\ny\n@@@---\n== B\nz\n@@@\n") }
+    assert_equal 2, out.scan('class="column"').length
+  end
+
+  def test_empty_link
+    assert_includes page('a [[]] b'), '[[]]'
+    assert_equal 'a [[]] [[New]]', Wiki::Parser::PRename.parse('a [[]] [[Old]]').output(Wiki::Parser::ORename.new(nil,'Old','New'))
+  end
+
+  def test_link_with_brackets
+    assert_includes page('[http://a.b/c|d [e] f] g'), '<a href="http://a.b/c">d [e] f</a>'
+  end
+
+  def comment(text,id)
+    output = Wiki::Parser::XHTML.new(Storage.new,1,Strings.new,nil,'',true)
+    Wiki::Parser::Didaktiki.parse(text).prepare(output).output(output)
+    output.add_comment(text,id,'NEW')
+  end
+
+  def test_add_comment
+    assert_equal "* ü\n* b\n\nNEW\n\nc", comment("* ü\n* b\n\nc",0)
+    assert_equal "* a\n* b\n\nNEW\n\n", comment("* a\n* b",0)
+    assert_equal "; T:   * a\n* b\n\nNEW\n\nc", comment("; T:   * a\n* b\n\nc",0)
+    assert_equal "@@@\n== A\n* a\n\nNEW\n\n@@@---\n== B\nb\n@@@\n", comment("@@@\n== A\n* a\n\n@@@---\n== B\nb\n@@@\n",0)
+    assert_equal "@@@\n* a\n\nNEW\n\n@@@\n", comment("@@@\n* a \n@@@\n",0)
+    assert_nil comment('* a',5)
   end
 
   def test_discussion
