@@ -272,15 +272,17 @@ module Wiki
           nil
         end
       end #}}}
-      # persons that aren't admins, first of every value
+      # persons that are neither admins nor limited
+      def users; @persons.find('/persons/person').select { |p| CEWebS::Person::role(p) == 'false' }; end
+      # first of every value
       def members(*attributes) #{{{
-        @persons.find("/persons/person[@admin='false']").map { |e| attributes.map { |a| e.attributes[a].to_s } }.uniq.reject { |e| e.include?('') }
+        users.map { |e| attributes.map { |a| e.attributes[a].to_s } }.uniq.reject { |e| e.include?('') }
       end #}}}
 
       def P_COMPARTMENT(data) a_(:href => "CEWebS://self/document/show&amp;CEWebS_c=#{escape(data)}") { yield }; end
       def P_USER_COMPARTMENTS(data) #{{{
-        users = @persons.find("/persons/person[@admin='false']").select { |u| data.nil? || u.attributes['group'] == data }
-        compartments(users.map { |u| [escape(u.attributes['id']),ReDel::XHTML::web(u.attributes['name'])] })
+        list = users.select { |u| data.nil? || u.attributes['group'] == data }
+        compartments(list.map { |u| [escape(u.attributes['id']),ReDel::XHTML::web(CEWebS::Person::name(u))] })
       end #}}}
       def P_TEAM_COMPARTMENTS(data) #{{{
         teams = members('group','team').select { |g,_| data.nil? || g == data }.sort_by { |g,t| [g.to_i,t.to_i] }
@@ -289,7 +291,7 @@ module Wiki
           [
             "g#{escape(g)}t#{escape(t)}",
             data.nil? ? string('groupteam') % [g,t] : string('team') % t,
-            names.map { |p| ReDel::XHTML::web(p.attributes['name']) }.join(', ')
+            names.map { |p| ReDel::XHTML::web(CEWebS::Person::name(p)) }.join(', ')
           ]
         })
       end #}}}

@@ -3,20 +3,27 @@
     <cewebs:heading>Benutzer</cewebs:heading>
     <cewebs:text>Hier können Sie die Personen anlegen/loeschen/editieren, welche zum Zugriff auf diese Seite berechtigt sind.
 
-Das Feld '''ADMIN''' hat folgende Bedeutung:
-* '''true''' ... Administrator. Darf alles.
-* '''limited''' ... Darf Reports abfragen, ansonsten im Zweifelsfall gar nichts. E.g. Tutor.
-* '''false''' ... Darf arbeiten. E.g. Student.
+Das Feld '''Rolle''' ist ein beliebiges Wort:
+* '''admin''' ... Administrator. Darf alles.
+* Rollen die bei '''Eingeschränkte Rollen''' stehen ... Darf Reports abfragen, ansonsten im Zweifelsfall gar nichts. E.g. Tutor.
+* alles andere, e.g. '''false''' ... Darf arbeiten. E.g. Student.
 
 Die Felder '''Gruppe''' und '''Team''' sind e.g. fuer parallele LV's bzw. Teamarbeit innerhalb von LV's gedacht.</cewebs:text>
   </cewebs:ui>
+  <attribute name="limited">
+    <cewebs:ui>
+      <cewebs:label>Eingeschränkte Rollen (mit Leerzeichen getrennt):</cewebs:label>
+    </cewebs:ui>
+    <data type="string"/>
+  </attribute>
   <zeroOrMore>
     <cewebs:ui>
       <cewebs:list sortable="true">
         <cewebs:column label="ID">@id</cewebs:column>
-        <cewebs:column label="Name">@name</cewebs:column>
+        <cewebs:column label="Vorname">@firstname</cewebs:column>
+        <cewebs:column label="Nachname">@lastname</cewebs:column>
         <cewebs:column label="Email">@email</cewebs:column>
-        <cewebs:column label="Admin">@admin</cewebs:column>
+        <cewebs:column label="Rolle">@role</cewebs:column>
         <cewebs:column label="Gruppe">@group</cewebs:column>
         <cewebs:column label="Team">@team</cewebs:column>
       </cewebs:list>  
@@ -26,10 +33,10 @@ Die Felder '''Gruppe''' und '''Team''' sind e.g. fuer parallele LV's bzw. Teamar
         <cewebs:heading>Benutzer</cewebs:heading>
         <cewebs:text>Eine berechtige Person.
 
-Das Feld '''ADMIN''' hat folgende Bedeutung:
-* '''true''' ... Administrator. Darf alles.
-* '''limited''' ... Darf Reports abfragen, ansonsten im Zweifelsfall gar nichts. E.g. Tutor.
-* '''false''' ... Darf arbeiten. E.g. Student.
+Das Feld '''Rolle''' ist ein beliebiges Wort:
+* '''admin''' ... Administrator. Darf alles.
+* Rollen die bei '''Eingeschränkte Rollen''' stehen ... Darf Reports abfragen, ansonsten im Zweifelsfall gar nichts. E.g. Tutor.
+* alles andere, e.g. '''false''' ... Darf arbeiten. E.g. Student.
 
 Die Felder '''Gruppe''' und '''Team''' sind e.g. fuer parallele LV's bzw. Teamarbeit innerhalb von LV's gedacht.</cewebs:text>
       </cewebs:ui>
@@ -39,7 +46,7 @@ Die Felder '''Gruppe''' und '''Team''' sind e.g. fuer parallele LV's bzw. Teamar
           <cewebs:unique/>
         </cewebs:ui>
         <data type="string">
-          <param name="pattern">[\w@.]+</param>
+          <param name="pattern">[\w@.+\-]+</param>
         </data>
       </attribute>
       <optional>
@@ -52,9 +59,15 @@ Die Felder '''Gruppe''' und '''Team''' sind e.g. fuer parallele LV's bzw. Teamar
           </data>
         </attribute>
       </optional>  
-      <attribute name="name">
+      <attribute name="firstname">
         <cewebs:ui>
-          <cewebs:label>Vor-/Zuname:</cewebs:label>
+          <cewebs:label>Vorname:</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </attribute>
+      <attribute name="lastname">
+        <cewebs:ui>
+          <cewebs:label>Nachname:</cewebs:label>
         </cewebs:ui>
         <data type="string">
           <param name="pattern">.+</param>
@@ -78,15 +91,13 @@ Die Felder '''Gruppe''' und '''Team''' sind e.g. fuer parallele LV's bzw. Teamar
           </data>
         </attribute>
       </optional>
-      <attribute name="admin">
+      <attribute name="role">
         <cewebs:ui>
-          <cewebs:label>Admin:</cewebs:label>
+          <cewebs:label>Rolle:</cewebs:label>
         </cewebs:ui>
-        <choice>
-          <value>true</value>
-          <value>limited</value>
-          <value>false</value>
-        </choice> 
+        <data type="string">
+          <param name="pattern">[^\s,]+</param>
+        </data>
       </attribute>
       <attribute name="group">
         <cewebs:ui>

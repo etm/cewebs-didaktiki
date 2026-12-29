@@ -3,7 +3,7 @@ module Didaktiki
   # what new elements in the configuration look like
   class Elements < MarkUS
     template 'persons/person' do
-      person_ :id => CEWebS::key[0..7], :admin => 'false', :name => '', :email => '', :pass => '', :group => '', :team => ''
+      person_ :id => CEWebS::key[0..7], :role => 'false', :firstname => '', :lastname => '', :email => '', :pass => '', :group => '', :team => ''
     end
     template 'custom/exceptions/exception' do
       exception_

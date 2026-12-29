@@ -11,8 +11,8 @@ module Didaktiki
       @person  = persons.find('/persons/person').find { |p| p.attributes['id'] == user } if user != ''
     end #}}}
 
-    def name;  @person ? @person.attributes['name'].to_s : ''; end
-    def admin?; @person ? @person.attributes['admin'] == 'true' : false; end
+    def name;  @person ? CEWebS::Person::name(@person) : ''; end
+    def admin?; @person ? CEWebS::Person::admin?(@person) : false; end
 
     def edit? #{{{
       return compartment?('edit') if @c != ''

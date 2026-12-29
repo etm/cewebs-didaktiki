@@ -104,7 +104,7 @@ module Didaktiki
       table_ :id => 'pages', :class => 'margin-top-huge' do
         thead_ do
           tr_ do
-            ['header_name','header_author','header_changed','plock_short','alock_short','header_orphan'].each { |n| th_ s(n), :class => 'border' }
+            ['header_name','header_author','header_changed','plock_short','alock_short','header_orphan'].each { |n| th_ s(n), :class => 'border align-left' }
             nil
           end
         end
