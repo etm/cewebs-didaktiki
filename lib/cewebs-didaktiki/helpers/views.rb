@@ -126,7 +126,7 @@ module Didaktiki
                 unless linked.include?(ele.attributes['name']) || exceptions.include?(ele.attributes['name'])
                   span_ s('orphan'), :class => 'urgent'
                   space_
-                  a_peg_ s('delete'), :onclick => "return confirm('#{h_!(s('deletewarn'))}');", :href => @c.link('delete',name), :'data-post' => 'true'
+                  a_peg_ s('delete'), :onclick => 'event.preventDefault(); CEWebS.confirm(this)', :'data-confirm' => h_!(s('deletewarn')), :href => @c.link('delete',name), :'data-post' => 'true'
                 end
                 nil
               end
